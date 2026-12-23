@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>スクロール連動の手順表示</title>
   <link rel="stylesheet" href="../base.css">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script>
+    if (window.self === window.top) {
+      document.documentElement.classList.add("standalone");
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
 </head>
 <body>
 <main>

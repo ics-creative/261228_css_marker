@@ -1,8 +1,8 @@
+:root { --reading-inset: 96px; }
 main { margin-block: 8px; }
 
 .scroll-window {
   --window-height: 304px;
-  --reading-inset: 96px;
   --step-height: 112px;
   --track-offset: -66px;
   --track-center: 25px;
@@ -14,6 +14,16 @@ main { margin-block: 8px; }
   scroll-snap-type: block mandatory;
   scroll-padding-block-start: var(--reading-inset);
   background: var(--surface);
+}
+.standalone {
+  scrollbar-width: none;
+  scroll-snap-type: block mandatory;
+  scroll-padding-block-start: var(--reading-inset);
+}
+.standalone .scroll-window {
+  --window-height: calc(100dvh - 16px);
+  block-size: auto;
+  overflow: visible;
 }
 .scroll-window:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .scroll-intro {
@@ -87,7 +97,8 @@ main { margin-block: 8px; }
 .scroll-steps p { font-size: 14px; }
 .scroll-steps [aria-current="step"] h2 { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
-  .scroll-window { scroll-behavior: smooth; }
+  .scroll-window,
+  .standalone { scroll-behavior: smooth; }
   .scroll-steps::before { transition: block-size 380ms ease-out; }
 }
 

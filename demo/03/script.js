@@ -1,6 +1,9 @@
 const scrollWindow = document.querySelector(".scroll-window");
 const scrollList = scrollWindow.querySelector(".scroll-steps");
 const steps = [...scrollList.children];
+const standalone = document.documentElement.classList.contains("standalone");
+const scroller = standalone ? document.scrollingElement : scrollWindow;
+const scrollEventTarget = standalone ? document : scrollWindow;
 let activeStep = 0;
 
 function updateTrack() {
@@ -10,13 +13,14 @@ function updateTrack() {
 
 function updateScrollSteps() {
   // 手順の先頭がスナップする位置を基準に、現在の手順を求める。
-  const scrollPadding = parseFloat(getComputedStyle(scrollWindow).scrollPaddingBlockStart);
-  const readingLine = scrollWindow.scrollTop + scrollPadding + 1;
-  const scrollEnd = scrollWindow.scrollHeight - scrollWindow.clientHeight;
-  const pastLast = scrollWindow.scrollTop >= scrollEnd - 1;
+  const scrollPadding = parseFloat(getComputedStyle(scroller).scrollPaddingBlockStart);
+  const viewportTop = standalone ? 0 : scrollWindow.getBoundingClientRect().top;
+  const readingLine = viewportTop + scrollPadding + 1;
+  const scrollEnd = scroller.scrollHeight - scroller.clientHeight;
+  const pastLast = scroller.scrollTop >= scrollEnd - 1;
   const current = pastLast
     ? steps.length
-    : Math.max(0, steps.findLastIndex((step) => step.offsetTop <= readingLine));
+    : Math.max(0, steps.findLastIndex((step) => step.getBoundingClientRect().top <= readingLine));
   if (activeStep === current) return;
 
   activeStep = current;
@@ -33,4 +37,4 @@ function updateScrollSteps() {
 
 const trackResizeObserver = new ResizeObserver(updateTrack);
 steps.forEach((step) => trackResizeObserver.observe(step));
-scrollWindow.addEventListener("scrollend", updateScrollSteps);
+scrollEventTarget.addEventListener("scrollend", updateScrollSteps);
