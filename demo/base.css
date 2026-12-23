@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light;
+  font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: #202238;
+  background: #fff;
+  --accent: #303c87;
+  --line: #d9dce6;
+  --surface: #f5f6fa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(864px, 100% - 32px); margin: 16px auto; }
+h1, h2, p { margin: 0; }
+p { line-height: 1.75; }

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スクロール連動の手順表示</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <div class="scroll-window" tabindex="0" role="region" aria-label="Wi-Fiの設定手順">
+    <p class="scroll-intro">自宅でWi-Fiを使う準備をします。ルーターと、接続したいスマートフォンまたはパソコンを用意してください。</p>
+    <ol class="scroll-steps scroll-marker">
+      <li aria-current="step">
+        <h2>ルーターをつなぐ</h2>
+        <p>電源コードとLANケーブルをつなぎ、ランプが点灯するまで待ちます。</p>
+      </li>
+      <li>
+        <h2>ネットワークを選ぶ</h2>
+        <p>端末のWi-Fi設定を開き、ルーターに記載されているネットワーク名を選びます。</p>
+      </li>
+      <li>
+        <h2>パスワードを入力する</h2>
+        <p>ルーターに記載のパスワードを入力します。</p>
+      </li>
+      <li>
+        <h2>接続を確認する</h2>
+        <p>ブラウザーでページを開いて、インターネットに接続できたか確認します。</p>
+      </li>
+    </ol>
+  </div>
+</main>
+</body>
+</html>

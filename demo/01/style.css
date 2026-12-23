@@ -1,0 +1,22 @@
+.vertical-demo {
+  display: grid;
+  justify-items: center;
+  margin-block-start: 16px;
+  padding-block: 16px;
+  background: var(--surface);
+}
+
+.vertical-list {
+  writing-mode: vertical-rl;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 32px 12px;
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  font-size: 22px;
+  line-height: 1.75;
+}
+
+.vertical-marker li::marker {
+  content: counter(list-item);
+  text-combine-upright: all;
+}
