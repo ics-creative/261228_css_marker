@@ -12,7 +12,7 @@
 .bike-share {
   margin-block-start: 16px;
   padding-block: 16px;
-  border-block: 1px solid var(--line);
+  border-block-end: 1px solid var(--line);
 }
 .bike-share h1 {
   font-size: clamp(23px, 3vw, 30px);
