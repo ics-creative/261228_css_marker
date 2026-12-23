@@ -1,7 +1,7 @@
 main { margin-block: 8px; }
 
 .scroll-window {
-  --window-height: 304px;
+  --window-height: 440px;
   --reading-inset: 96px;
   --step-height: 112px;
   --track-offset: -66px;
