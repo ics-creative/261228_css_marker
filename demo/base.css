@@ -5,7 +5,6 @@
   background: #fff;
   --accent: #303c87;
   --line: #d9dce6;
-  --surface: #f5f6fa;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }

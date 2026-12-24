@@ -3,7 +3,6 @@
   justify-items: center;
   margin-block-start: 16px;
   padding-block: 16px;
-  background: var(--surface);
 }
 
 .vertical-list {

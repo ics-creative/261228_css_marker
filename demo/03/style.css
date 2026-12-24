@@ -13,7 +13,6 @@ main { margin-block: 8px; }
   scrollbar-gutter: stable;
   scroll-snap-type: block mandatory;
   scroll-padding-block-start: var(--reading-inset);
-  background: var(--surface);
 }
 .standalone {
   scrollbar-width: none;
@@ -80,7 +79,7 @@ main { margin-block: 8px; }
   block-size: 12px;
   border: 2px solid #737b91;
   border-radius: 50%;
-  background: var(--surface);
+  background: #fff;
   z-index: 1;
 }
 .scroll-steps li[data-passed]::after {
