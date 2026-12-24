@@ -1,34 +1,19 @@
+h1 { font-size: clamp(21px, 4vw, 26px); }
 .control {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
-  margin-block: 12px 20px;
+  margin-block: 12px 8px;
+  font-size: 14px;
   cursor: pointer;
 }
 .control input {
   margin: 0;
   accent-color: var(--accent);
 }
-.bike-share {
-  margin-block-start: 16px;
-  padding-block: 16px;
-  border-block-end: 1px solid var(--line);
-}
-.bike-share h1 {
-  font-size: clamp(23px, 3vw, 30px);
-  line-height: 1.5;
-}
-.bike-detail {
-  display: block;
-  margin-block-start: 4px;
-  font-size: 14px;
-}
-.bike-detail span { color: #626a80; }
-.bike-detail strong { margin-inline-start: 6px; }
-
 .branch {
   margin: 0;
-  padding-inline-start: 24px;
+  padding-inline-start: 34px;
 }
 .branch > li {
   padding-block: 16px;
@@ -36,14 +21,16 @@
 .branch > li + li {
   border-block-start: 1px solid var(--line);
 }
-.branch > li > strong { font-size: 18px; }
-.branch li > p { margin-block-start: 4px; }
-.branch ol {
-  margin-block-start: 12px;
-  padding-inline-start: 30px;
+.branch > li > strong {
+  font-size: 18px;
 }
-.branch ol li + li { margin-block-start: 8px; }
-
+.branch ol {
+  margin-block-start: 8px;
+  padding-inline-start: 34px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.branch ol li + li { margin-block-start: 6px; }
 .branch-marker li::marker {
   content: counters(list-item, ".") ". ";
   font-weight: bold;

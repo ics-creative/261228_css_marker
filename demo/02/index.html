@@ -3,53 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>シェアサイクルの使い方</title>
+  <title>ご宿泊の流れ</title>
   <link rel="stylesheet" href="../base.css">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 <main>
-  <template id="extra-branch"><li><strong>自転車を予約する</strong><p>アプリで借りたい自転車を選び、予約します。</p></li></template>
-  <div class="bike-share">
-    <h1>シェアサイクルの使い方</h1>
-    <label class="control"><input id="add-branch" type="checkbox"> 借りる前に「自転車を予約する」を追加</label>
-    <ol class="branch branch-marker">
-      <li>
-        <strong>アプリで登録する</strong>
-        <ol>
-          <li>電話番号を入力し、SMSで届いた認証コードを入力する</li>
-          <li>支払い方法を登録する</li>
-        </ol>
-      </li>
-      <li>
-        <strong>自転車を借りる</strong>
-        <ol>
-          <li>アプリの地図で近くのポートを探す</li>
-          <li>
-            自転車のQRコードを読み取り、車体番号が合っていることを確認して解錠する
-            <div class="bike-detail">
-              <span>車体番号</span>
-              <strong>BX-128</strong>
-            </div>
-          </li>
-        </ol>
-      </li>
-      <li>
-        <strong>ポートに返す</strong>
-        <ol>
-          <li>
-            アプリで空きのある返却先を探す
-            <div class="bike-detail">
-              <span>返却先の例</span>
-              <strong>駅前広場ポート</strong>
-            </div>
-          </li>
-          <li>ポートで施錠し、アプリで返却が完了したことを確認する</li>
-        </ol>
-      </li>
-    </ol>
-  </div>
+  <h1>ご宿泊の流れ</h1>
+  <label class="control"><input id="add-branch" type="checkbox"> 駅からの送迎を利用する</label>
+  <template id="pickup">
+    <li>
+      <strong>送迎バスでのご来館</strong>
+      <ol>
+        <li>ご宿泊の前日までに、お電話で送迎をご予約ください。</li>
+        <li>当日は駅の西口でお待ちください。</li>
+      </ol>
+    </li>
+  </template>
+  <ol class="branch branch-marker">
+    <li>
+      <strong>チェックイン</strong>
+      <ol>
+        <li>玄関横の端末に、ご予約のQRコードをかざしてください。</li>
+        <li>宿泊者情報を確認し、カードキーをお受け取りください。</li>
+      </ol>
+    </li>
+    <li>
+      <strong>ご夕食</strong>
+      <ol>
+        <li>ご予約の時間に、離れのお食事処へお越しください。</li>
+        <li>係の者にお部屋の番号をお伝えください。</li>
+      </ol>
+    </li>
+    <li>
+      <strong>チェックアウト</strong>
+      <ol>
+        <li>午前11時までに、玄関横の端末にカードキーをお返しください。</li>
+        <li>追加のご利用分がある場合は、端末でご精算ください。</li>
+      </ol>
+    </li>
+  </ol>
 </main>
 </body>
 </html>

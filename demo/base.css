@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
-  font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", sans-serif;
-  color: #202238;
+  font-family: sans-serif;
+  color: #293533;
   background: #fff;
-  --accent: #303c87;
-  --line: #d9dce6;
+  --accent: #39746c;
+  --line: #d9e2df;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }

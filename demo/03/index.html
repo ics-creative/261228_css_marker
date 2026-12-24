@@ -3,36 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>スクロール連動の手順表示</title>
+  <title>セルフチェックインの手順</title>
   <link rel="stylesheet" href="../base.css">
   <script>
     if (window.self === window.top) {
       document.documentElement.classList.add("standalone");
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css">
   <script src="script.js?v=2" defer></script>
 </head>
 <body>
 <main>
-  <div class="scroll-window" tabindex="0" role="region" aria-label="Wi-Fiの設定手順">
-    <p class="scroll-intro">自宅でWi-Fiを使う準備をします。ルーターと、接続したいスマートフォンまたはパソコンを用意してください。</p>
+  <div class="scroll-window" tabindex="0" role="region" aria-label="セルフチェックインの手順">
+    <p class="scroll-intro">玄関横の端末でチェックインできます。ご予約時に届いたメールをご用意ください。</p>
     <ol class="scroll-steps scroll-marker">
       <li aria-current="step">
-        <h2>ルーターをつなぐ</h2>
-        <p>電源コードとLANケーブルをつなぎ、ランプが点灯するまで待ちます。</p>
+        <h2>予約メールを開く</h2>
+        <p>メールに記載のQRコードをスマートフォンに表示します。</p>
       </li>
       <li>
-        <h2>ネットワークを選ぶ</h2>
-        <p>端末のWi-Fi設定を開き、ルーターに記載されているネットワーク名を選びます。</p>
+        <h2>QRコードをかざす</h2>
+        <p>玄関横の端末の読み取り口に、画面を下に向けてかざします。</p>
       </li>
       <li>
-        <h2>パスワードを入力する</h2>
-        <p>ルーターに記載のパスワードを入力します。</p>
+        <h2>宿泊者情報を確認する</h2>
+        <p>お名前とご宿泊人数を確認し、画面の「確定」を押します。</p>
       </li>
       <li>
-        <h2>接続を確認する</h2>
-        <p>ブラウザーでページを開いて、インターネットに接続できたか確認します。</p>
+        <h2>カードキーを受け取る</h2>
+        <p>端末からカードキーを取り、お部屋へお進みください。</p>
       </li>
     </ol>
   </div>

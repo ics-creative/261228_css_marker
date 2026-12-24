@@ -1,16 +1,15 @@
-const addBranch = document.querySelector("#add-branch");
-const extraBranch = document.querySelector("#extra-branch");
-const bikeSteps = document.querySelector(".bike-share .branch");
-const initialBikeSteps = bikeSteps.cloneNode(true);
+const pickupOption = document.querySelector("#add-branch");
+const steps = document.querySelector(".branch");
+const pickupStep = document.querySelector("#pickup").content;
+const regularSteps = [...steps.children];
 
-function updateBikeSteps() {
-  const list = initialBikeSteps.cloneNode(true);
-  if (addBranch.checked) {
-    const unlockStep = list.children[1];
-    unlockStep.before(extraBranch.content.cloneNode(true));
+function updatePickupStep() {
+  const items = regularSteps.map((step) => step.cloneNode(true));
+  if (pickupOption.checked) {
+    items.unshift(pickupStep.cloneNode(true));
   }
-  bikeSteps.replaceChildren(...list.childNodes);
+  steps.replaceChildren(...items);
 }
 
-addBranch.addEventListener("change", updateBikeSteps);
-updateBikeSteps();
+pickupOption.addEventListener("change", updatePickupStep);
+updatePickupStep();

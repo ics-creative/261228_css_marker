@@ -9,13 +9,19 @@
   writing-mode: vertical-rl;
   margin: 0;
   padding-block: 8px;
-  padding-inline: 32px 12px;
-  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  padding-inline: 32px 4px;
+  color: #202238;
   font-size: 22px;
-  line-height: 1.75;
+  line-height: 2.25;
+  letter-spacing: 2px;
+}
+
+.vertical-list li {
+  padding-inline-start: 8px;
 }
 
 .vertical-marker li::marker {
   content: counter(list-item);
   text-combine-upright: all;
+  letter-spacing: normal;
 }
