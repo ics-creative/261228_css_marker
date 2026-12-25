@@ -27,6 +27,7 @@
     background: var(--accent);
     z-index: 1;
     pointer-events: none;
+    transition: height var(--track-duration, 320ms) ease-out;
   }
 
   li {
@@ -78,12 +79,6 @@
 
     & + p {
       margin-top: 8px;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    &::before {
-      transition: height var(--track-duration, 320ms) ease-out;
     }
   }
 
