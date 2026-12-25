@@ -1,3 +1,9 @@
+.room-panel li::marker {
+  content: counter(list-item);
+  color: var(--accent);
+  text-combine-upright: all;
+}
+
 .room-panel {
   display: grid;
   justify-items: center;
@@ -10,11 +16,10 @@
   font: 22px/2.7 serif;
 }
 
-.room-panel li { padding-inline-start: 6px; }
-.room-panel li + li { border-block-start: 1px solid var(--line); }
+.room-panel li {
+  padding-inline-start: 6px;
 
-.room-panel li::marker {
-  content: counter(list-item);
-  color: var(--accent);
-  text-combine-upright: all;
+  & + li {
+    border-block-start: 1px solid var(--line);
+  }
 }

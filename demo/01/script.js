@@ -1,48 +1,60 @@
 const pickupOption = document.querySelector("#add-branch");
 const steps = document.querySelector(".branch");
-const pickupStep = document.querySelector("#pickup").content;
+const pickup = document.querySelector("#pickup").content.firstElementChild.cloneNode(true);
 const regularSteps = [...steps.children];
+const checkIn = regularSteps[0];
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 const movementTiming = { duration: 280, easing: "ease-out" };
-let pickupVisible = false;
-let panelMotion;
+let animations = [];
+let highlightTimer;
 
+/** 送迎項目の追加・削除に合わせて、既存の項目と枠を移動させる。 */
 function updatePickupStep(highlight = false) {
   const playMotion = highlight && motion.matches;
   const previousHeight = playMotion ? steps.getBoundingClientRect().height : 0;
   const previousTops = playMotion
-    ? [...steps.children].slice(Number(pickupVisible)).map((step) => step.getBoundingClientRect().top)
+    ? regularSteps.map((step) => step.getBoundingClientRect().top)
     : [];
-  panelMotion?.cancel();
 
-  // リストを組み直し、親子の番号はブラウザーに振り直してもらう。
-  const items = regularSteps.map((step) => step.cloneNode(true));
-  const pickup = pickupOption.checked ? pickupStep.firstElementChild.cloneNode(true) : null;
-  steps.replaceChildren(...(pickup ? [pickup, ...items] : items));
-  pickupVisible = Boolean(pickup);
+  // 連続操作では画面上の位置を取得してから、前のアニメーションを解除する。
+  animations.forEach((animation) => animation.cancel());
+  regularSteps.forEach((step) => step.classList.remove("shifting"));
+  animations = [];
+  clearTimeout(highlightTimer);
+  checkIn.classList.remove("renumbered");
+
+  // 送迎項目を出し入れすると、親子の番号はブラウザーが振り直す。
+  if (pickupOption.checked) {
+    steps.prepend(pickup);
+  } else {
+    pickup.remove();
+  }
 
   if (playMotion) {
     const nextHeight = steps.getBoundingClientRect().height;
-    const offsets = items.map((step, index) => previousTops[index] - step.getBoundingClientRect().top);
-    panelMotion = steps.animate(
-      [{ blockSize: `${previousHeight}px` }, { blockSize: `${nextHeight}px` }],
-      movementTiming,
+    const offsets = regularSteps.map((step, index) =>
+      previousTops[index] - step.getBoundingClientRect().top
     );
-    items.forEach((step, index) => {
+    animations.push(steps.animate(
+      [{ height: `${previousHeight}px` }, { height: `${nextHeight}px` }],
+      movementTiming,
+    ));
+
+    regularSteps.forEach((step, index) => {
       step.classList.add("shifting");
       const movement = step.animate(
         [{ transform: `translateY(${offsets[index]}px)` }, { transform: "translateY(0)" }],
         movementTiming,
       );
       movement.onfinish = () => step.classList.remove("shifting");
+      animations.push(movement);
     });
   }
 
   if (highlight) {
     // チェックインと最初の小項目に注目してもらう。
-    const checkIn = items[0];
     checkIn.classList.add("renumbered");
-    setTimeout(() => checkIn.classList.remove("renumbered"), 1000);
+    highlightTimer = setTimeout(() => checkIn.classList.remove("renumbered"), 1000);
   }
 }
 
