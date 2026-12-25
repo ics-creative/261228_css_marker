@@ -1,27 +1,55 @@
-.vertical-demo {
-  display: grid;
-  justify-items: center;
-  margin-block-start: 16px;
-  padding-block: 16px;
-}
+.branch {
+  --marker-color: #305c52;
+  overflow: clip;
+  padding-inline: 34px 12px;
 
-.vertical-list {
-  writing-mode: vertical-rl;
-  margin: 0;
-  padding-block: 8px;
-  padding-inline: 32px 4px;
-  color: #202238;
-  font-size: 22px;
-  line-height: 2.25;
-  letter-spacing: 2px;
-}
+  > li {
+    padding-block: 12px;
 
-.vertical-list li {
-  padding-inline-start: 8px;
-}
+    & + li { border-block-start: 1px solid var(--line); }
+    > h3 { font-size: 18px; }
 
-.vertical-marker li::marker {
-  content: counter(list-item);
-  text-combine-upright: all;
-  letter-spacing: normal;
+    &.shifting {
+      position: relative;
+      z-index: 1;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline: -28px -8px;
+        z-index: -1;
+        background: var(--surface);
+      }
+    }
+  }
+
+  ol {
+    margin-block-start: 6px;
+    padding-inline-start: 34px;
+    font-size: 14px;
+    line-height: 1.65;
+
+    li + li { margin-block-start: 4px; }
+  }
+}
+.branch-marker li::marker {
+  content: counters(list-item, ".") ". ";
+  color: var(--marker-color);
+  font-weight: bold;
+}
+.branch-marker > .renumbered::marker,
+.branch-marker > .renumbered > ol > li:first-child::marker {
+  color: #00786b;
+  font-weight: 900;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .branch-marker > .renumbered::marker,
+  .branch-marker > .renumbered > ol > li:first-child::marker {
+    animation: highlight-marker 900ms ease-out both;
+  }
+  @keyframes highlight-marker {
+    0%, 70% { color: #00786b; }
+    100% { color: var(--marker-color); }
+  }
 }

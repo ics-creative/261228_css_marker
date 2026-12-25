@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ご滞在のご案内</title>
+  <link rel="stylesheet" href="demo/base.css?v=9">
+  <link rel="stylesheet" href="demo/01/style.css?v=8">
+  <link rel="stylesheet" href="demo/02/style.css?v=8">
+  <link rel="stylesheet" href="demo/03/style.css?v=8">
+  <script>
+    // 記事内のプレビューでは、指定された作例だけを表示する。
+    const demo = new URLSearchParams(location.search).get("demo");
+    if (["lodging-flow", "room-guide"].includes(demo)) {
+      document.documentElement.dataset.demo = demo;
+    }
+  </script>
+  <script defer src="demo/01/script.js?v=8"></script>
+  <script type="module" src="demo/03/script.js?v=9"></script>
+  <style>
+    main { margin-block: 24px; }
+    :root:not([data-demo]) main {
+      /* 最後の点が画面内の判定位置まで届く余白を取る。 */
+      padding-block-end: max(72px, 28vh);
+    }
+    .page-header {
+      margin-block-end: 12px;
+      padding-block-end: 12px;
+      border-block-end: 1px solid var(--line);
+    }
+    .page-header h1 { font-size: clamp(26px, 5vw, 34px); }
+
+    .demo-header h2 { color: #25453e; font-size: clamp(20px, 4vw, 24px); line-height: 1.3; }
+
+    section + section { margin-block-start: 28px; }
+    main > section { scroll-margin-block-start: 12px; }
+    main > #self-check-in {
+      scroll-margin-block-start: max(12px, calc(72vh - 200px));
+    }
+
+    [data-demo] main { margin-block: 12px; }
+    [data-demo] .page-header,
+    [data-demo="lodging-flow"] main > section:not(#lodging-flow),
+    [data-demo="room-guide"] main > section:not(#room-guide) {
+      display: none;
+    }
+    [data-demo] main > section { margin-block-start: 0; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <h1>ご滞在のご案内</h1>
+  </header>
+  <section id="lodging-flow">
+    <header class="demo-header">
+      <h2>ご宿泊の流れ</h2>
+      <label class="control"><input id="add-branch" type="checkbox"> 駅からの送迎を利用する</label>
+    </header>
+    <template id="pickup">
+      <li>
+        <h3>送迎バスでのご来館</h3>
+        <ol>
+          <li>ご宿泊の前日までに、お電話で送迎をご予約ください。</li>
+          <li>当日は駅の西口でお待ちください。</li>
+        </ol>
+      </li>
+    </template>
+    <ol class="demo-panel branch branch-marker">
+      <li>
+        <h3>チェックイン</h3>
+        <ol>
+          <li>玄関横の端末に、ご予約のQRコードをかざしてください。</li>
+          <li>宿泊者情報を確認し、カードキーをお受け取りください。</li>
+        </ol>
+      </li>
+      <li>
+        <h3>ご夕食</h3>
+        <ol>
+          <li>ご予約の時間に、離れのお食事処へお越しください。</li>
+          <li>係の者にお部屋の番号をお伝えください。</li>
+        </ol>
+      </li>
+      <li>
+        <h3>チェックアウト</h3>
+        <ol>
+          <li>午前11時までに、玄関横の端末にカードキーをお返しください。</li>
+          <li>追加のご利用分がある場合は、端末でご精算ください。</li>
+        </ol>
+      </li>
+    </ol>
+  </section>
+
+  <section id="room-guide">
+    <header class="demo-header">
+      <h2>客室のご案内</h2>
+      <p>西館2階には、楓・椿・桜の3つの客室があります。</p>
+    </header>
+    <div class="demo-panel room-panel">
+      <ol start="9">
+        <li>楓の間</li>
+        <li>椿の間</li>
+        <li>桜の間</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="self-check-in">
+    <header class="demo-header">
+      <h2>セルフチェックイン</h2>
+      <p>到着したら、玄関横の端末でチェックインできます。ご予約時に届いたメールをご用意ください。</p>
+    </header>
+    <ol class="demo-panel scroll-steps scroll-marker">
+      <li aria-current="step">
+        <h3>予約メールを開く</h3>
+        <p>予約確認メールを開き、「チェックイン用QRコード」をスマートフォンに表示します。メールが見つからない場合は、予約時に使ったメールアドレスの受信箱や迷惑メールフォルダーをご確認ください。</p>
+        <p>同じ予約で複数名が宿泊する場合は、代表者のメールをご用意ください。</p>
+      </li>
+      <li>
+        <h3>QRコードをかざす</h3>
+        <p>端末の画面で「チェックイン」を選び、読み取り口にスマートフォンの画面を向けます。予約内容が表示されるまで、QRコードを枠の中央に合わせてください。</p>
+        <p>読み取れないときは、スマートフォンの画面を明るくして、読み取り口から少し離してみてください。</p>
+      </li>
+      <li>
+        <h3>宿泊者情報を確認する</h3>
+        <p>画面に表示されたお名前と宿泊人数、チェックアウト日が予約内容と合っているか確認します。内容に問題がなければ「確定」を押してください。</p>
+        <p>人数や日程が異なる場合は、確定する前にフロントへお声がけください。</p>
+      </li>
+      <li>
+        <h3>カードキーを受け取る</h3>
+        <p>端末からカードキーを取り、画面に表示された客室番号を確認してからお部屋へお進みください。入室するときは、ドアの読み取り部にカードキーをかざします。</p>
+        <p>チェックアウト時は、玄関横の端末にカードキーをお返しください。</p>
+      </li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

@@ -1,7 +1,9 @@
 # CSS の `::marker` 入門
 
-- [デモ1 縦書きの客室案内](demo/01/index.html)
-- [デモ2 ご宿泊の流れ](demo/02/index.html)
-- [デモ3 セルフチェックインの手順](demo/03/index.html)
+[3つのデモをまとめたページ](index.html)
 
-各デモの `index.html` をブラウザーで開くと動作します。共通のスタイルは `demo/base.css` にあります。
+- [デモ1 ご宿泊の流れ](index.html#lodging-flow)
+- [デモ2 縦書きの客室案内](index.html#room-guide)
+- [デモ3 セルフチェックインの手順](index.html#self-check-in)
+
+HTMLは `index.html` にまとめています。各デモのCSSやJavaScriptは `demo/01` 〜 `demo/03`、共通のスタイルは `demo/base.css` にあります。
