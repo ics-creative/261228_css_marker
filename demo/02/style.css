@@ -8,18 +8,18 @@
   display: grid;
   justify-items: center;
   padding: 20px 12px;
-}
 
-.room-panel ol {
-  writing-mode: vertical-rl;
-  padding-inline: 34px 4px;
-  font: 22px/2.7 serif;
-}
+  ol {
+    writing-mode: vertical-rl;
+    padding-inline: 34px 4px;
+    font: 22px/2.7 serif;
+  }
 
-.room-panel li {
-  padding-inline-start: 6px;
+  li {
+    padding-inline-start: 6px;
 
-  & + li {
-    border-block-start: 1px solid var(--line);
+    & + li {
+      border-block-start: 1px solid var(--line);
+    }
   }
 }

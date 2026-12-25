@@ -16,74 +16,78 @@
   --steps-inset: 80px;
   position: relative;
   padding: 0 16px 0 var(--steps-inset);
-}
-.scroll-steps::before {
-  content: "";
-  position: absolute;
-  top: var(--track-center);
-  left: calc(var(--steps-inset) + var(--track-offset));
-  width: 2px;
-  height: var(--track-fill, 0px);
-  background: var(--accent);
-  z-index: 1;
-  pointer-events: none;
-}
-.scroll-steps li {
-  position: relative;
-  padding-top: 20px;
-  padding-bottom: 40px;
-}
-.scroll-steps li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  top: var(--track-center);
-  left: var(--track-offset);
-  width: 2px;
-  height: 100%;
-  background: var(--line);
-}
-.scroll-steps li::after {
-  content: "";
-  position: absolute;
-  box-sizing: border-box;
-  top: calc(var(--track-center) - 6px);
-  left: calc(var(--track-offset) - 5px);
-  width: 12px;
-  height: 12px;
-  border: 2px solid #758481;
-  border-radius: 50%;
-  background: #fff;
-  z-index: 1;
-}
-.scroll-steps li[data-passed]::after {
-  background: var(--accent);
-}
-.scroll-steps li[data-passed]::after,
-.scroll-steps li[aria-current="step"]::after {
-  border-color: var(--accent);
-}
-.scroll-steps li[aria-current="step"]::after {
-  box-shadow: 0 0 0 3px var(--line);
-}
-.scroll-steps h3 {
-  margin-bottom: 6px;
-  font-size: 16px;
-}
-.scroll-steps p {
-  max-width: 34em;
-  font-size: 14px;
-}
-.scroll-steps p + p {
-  margin-top: 8px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .scroll-steps::before {
-    transition: height var(--track-duration, 320ms) ease-out;
-  }
-}
 
-@media (max-width: 420px) {
-  .scroll-steps {
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--track-center);
+    left: calc(var(--steps-inset) + var(--track-offset));
+    width: 2px;
+    height: var(--track-fill, 0px);
+    background: var(--accent);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  li {
+    position: relative;
+    padding-top: 20px;
+    padding-bottom: 40px;
+
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: var(--track-center);
+      left: var(--track-offset);
+      width: 2px;
+      height: 100%;
+      background: var(--line);
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      top: calc(var(--track-center) - 6px);
+      left: calc(var(--track-offset) - 5px);
+      width: 12px;
+      height: 12px;
+      border: 2px solid #758481;
+      border-radius: 50%;
+      background: #fff;
+      z-index: 1;
+    }
+    &[data-passed]::after {
+      background: var(--accent);
+    }
+    &[data-passed]::after,
+    &[aria-current="step"]::after {
+      border-color: var(--accent);
+    }
+    &[aria-current="step"]::after {
+      box-shadow: 0 0 0 3px var(--line);
+    }
+  }
+
+  h3 {
+    margin-bottom: 6px;
+    font-size: 16px;
+  }
+  p {
+    max-width: 34em;
+    font-size: 14px;
+
+    & + p {
+      margin-top: 8px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before {
+      transition: height var(--track-duration, 320ms) ease-out;
+    }
+  }
+
+  @media (max-width: 420px) {
     --track-offset: -40px;
     --steps-inset: 58px;
   }
