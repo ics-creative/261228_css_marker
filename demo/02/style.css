@@ -21,7 +21,8 @@ h1 { font-size: clamp(21px, 4vw, 26px); }
 .branch > li + li {
   border-block-start: 1px solid var(--line);
 }
-.branch > li > strong {
+.branch > li > h2 {
+  margin: 0;
   font-size: 18px;
 }
 .branch ol {
