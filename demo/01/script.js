@@ -7,7 +7,10 @@ const movementTiming = { duration: 280, easing: "ease-out" };
 let animations = [];
 let highlightTimer;
 
-/** 送迎項目の追加・削除に合わせて、既存の項目と枠を移動させる。 */
+/**
+ * チェックボックスの状態に応じて送迎項目を追加・削除する。
+ * @param {boolean} [highlight=false] - 既存の項目と枠をアニメーションさせ、番号を強調するかどうか。
+ */
 function updatePickupStep(highlight = false) {
   const previousHeight = highlight ? steps.getBoundingClientRect().height : 0;
   const previousTops = highlight

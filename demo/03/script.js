@@ -3,7 +3,10 @@ const scrollSteps = [...scrollList.children];
 let activeStep = -1;
 let trackTarget = 0;
 
-/** 丸印の位置から進捗線の到達点を求め、移動距離に応じて時間を調整する。 */
+/**
+ * 丸印の位置から進捗線の到達点を求め、移動距離に応じて時間を調整する。
+ * @param {number} current - 現在の手順のインデックス（0始まり）。
+ */
 function updateTrack(current) {
   const firstTop = scrollSteps[0].offsetTop;
   const stepDistance = scrollSteps[current].offsetTop - firstTop;
