@@ -1,52 +1,66 @@
 /* デモ1 ご宿泊の流れ */
 #lodging-flow {
-  --marker-color: #305c52;
-  --highlight: #00786b;
+  &:not(:has(input:checked)) .branch {
+    grid-template-rows: 0fr;
+
+    .pickup {
+      visibility: hidden;
+      counter-increment: list-item 0;
+    }
+  }
 
   .branch-marker {
+    .pickup {
+      --marker-color: #a35d38;
+    }
+
+    .check-in {
+      --marker-color: #80658e;
+    }
+
+    .dinner {
+      --marker-color: #365d78;
+    }
+
+    .check-out {
+      --marker-color: #39705b;
+    }
+
     li::marker {
       content: counters(list-item, ".") ". ";
       color: var(--marker-color);
       font-weight: bold;
     }
-    > .renumbered::marker,
-    > .renumbered > ol > li:first-child::marker {
-      font-weight: 900;
-      animation: highlight-marker 900ms ease-out both;
-    }
   }
 
   .branch {
-    overflow: clip;
+    /* 先頭の送迎行だけを伸縮させる。 */
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-auto-rows: max-content;
+    transition: grid-template-rows 280ms ease-out;
     padding-left: 34px;
     padding-right: 12px;
 
-    > li {
-      padding: 12px 0;
+    .pickup {
+      min-height: 0;
+      clip-path: inset(0 0 0 -34px);
+    }
 
-      & + li {
-        border-top: 1px solid var(--line);
-      }
+    > li {
       > h3 {
+        padding-top: 12px;
         font-size: 18px;
       }
 
-      &.shifting {
-        position: relative;
-        z-index: 1;
-
-        &::before {
-          content: "";
-          position: absolute;
-          inset: 0 -8px 0 -28px;
-          z-index: -1;
-          background: var(--surface);
-        }
+      &:not(:last-child) > ol {
+        border-bottom: 1px solid var(--line);
       }
     }
 
     ol {
       margin-top: 6px;
+      padding-bottom: 12px;
       padding-left: 34px;
       font-size: 14px;
       line-height: 1.65;
@@ -55,15 +69,6 @@
         margin-top: 4px;
       }
     }
-  }
-}
-
-@keyframes highlight-marker {
-  0%, 70% {
-    color: var(--highlight);
-  }
-  100% {
-    color: var(--marker-color);
   }
 }
 

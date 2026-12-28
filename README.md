@@ -6,4 +6,4 @@
 - [デモ2 縦書きの客室案内](index.html#room-guide)
 - [デモ3 セルフチェックインの手順](index.html#self-check-in)
 
-HTMLは `index.html`、共通のスタイルは `demo/base.css`、各デモのスタイルは `demo/style.css` にまとめています。JavaScriptは `demo/01` と `demo/03` にあります。
+HTMLは `index.html`、共通のスタイルは `demo/base.css`、各デモのスタイルは `demo/style.css` にまとめています。デモ3のJavaScriptは `demo/03/script.js` にあります。

@@ -13,7 +13,6 @@
         document.documentElement.dataset.demo = demo;
       }
     </script>
-    <script defer src="demo/01/script.js"></script>
     <script defer src="demo/03/script.js"></script>
   </head>
   <body>
@@ -26,35 +25,32 @@
         <header class="demo-header">
           <h2>ご宿泊の流れ</h2>
           <label class="control"
-            ><input id="add-branch" type="checkbox" />
-            駅からの送迎を利用する</label
+            ><input type="checkbox" /> 駅からの送迎を利用する</label
           >
         </header>
-        <template id="pickup">
-          <li>
+        <ol class="demo-panel branch branch-marker">
+          <li class="pickup">
             <h3>送迎バスでのご来館</h3>
             <ol>
               <li>ご宿泊の前日までに、お電話で送迎をご予約ください。</li>
               <li>当日は駅の西口でお待ちください。</li>
             </ol>
           </li>
-        </template>
-        <ol class="demo-panel branch branch-marker">
-          <li>
+          <li class="check-in">
             <h3>チェックイン</h3>
             <ol>
               <li>玄関横の端末に、ご予約のQRコードをかざしてください。</li>
               <li>宿泊者情報を確認し、カードキーをお受け取りください。</li>
             </ol>
           </li>
-          <li>
+          <li class="dinner">
             <h3>ご夕食</h3>
             <ol>
               <li>ご予約の時間に、離れのお食事処へお越しください。</li>
               <li>係の者にお部屋の番号をお伝えください。</li>
             </ol>
           </li>
-          <li>
+          <li class="check-out">
             <h3>チェックアウト</h3>
             <ol>
               <li>
