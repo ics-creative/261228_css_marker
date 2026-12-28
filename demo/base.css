@@ -46,7 +46,7 @@ p {
     font-size: clamp(20px, 4vw, 24px);
   }
 
-  > :is(p, label) {
+  > label {
     font-size: 14px;
     line-height: 1.5;
   }
