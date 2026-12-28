@@ -9,7 +9,7 @@
     <script>
       // 記事内のプレビューでは、指定された作例だけを表示する。
       const demo = new URLSearchParams(location.search).get("demo");
-      if (["lodging-flow", "room-guide"].includes(demo)) {
+      if (["lodging-flow", "room-guide", "self-check-in"].includes(demo)) {
         document.documentElement.dataset.demo = demo;
       }
     </script>

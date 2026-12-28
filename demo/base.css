@@ -101,7 +101,8 @@ main > section {
 }
 [data-demo] .page-header,
 [data-demo="lodging-flow"] main > section:not(#lodging-flow),
-[data-demo="room-guide"] main > section:not(#room-guide) {
+[data-demo="room-guide"] main > section:not(#room-guide),
+[data-demo="self-check-in"] main > section:not(#self-check-in) {
   display: none;
 }
 [data-demo] main > section {

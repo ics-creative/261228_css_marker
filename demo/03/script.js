@@ -48,7 +48,8 @@ function updateScrollSteps() {
   updateTrack(current);
 }
 
-if (!document.documentElement.dataset.demo) {
+const embeddedDemo = document.documentElement.dataset.demo;
+if (!embeddedDemo || embeddedDemo === "self-check-in") {
   const resizeObserver = new ResizeObserver(updateScrollSteps);
   scrollSteps.forEach((step) => resizeObserver.observe(step));
   window.addEventListener("resize", updateScrollSteps);
