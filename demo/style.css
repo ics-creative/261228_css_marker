@@ -1,0 +1,198 @@
+/* デモ1 ご宿泊の流れ */
+#lodging-flow {
+  --marker-color: #305c52;
+  --highlight: #00786b;
+
+  .branch-marker {
+    li::marker {
+      content: counters(list-item, ".") ". ";
+      color: var(--marker-color);
+      font-weight: bold;
+    }
+    > .renumbered::marker,
+    > .renumbered > ol > li:first-child::marker {
+      font-weight: 900;
+      animation: highlight-marker 900ms ease-out both;
+    }
+  }
+
+  .branch {
+    overflow: clip;
+    padding-left: 34px;
+    padding-right: 12px;
+
+    > li {
+      padding-top: 12px;
+      padding-bottom: 12px;
+
+      & + li {
+        border-top: 1px solid var(--line);
+      }
+      > h3 {
+        font-size: 18px;
+      }
+
+      &.shifting {
+        position: relative;
+        z-index: 1;
+
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 0 -8px 0 -28px;
+          z-index: -1;
+          background: var(--surface);
+        }
+      }
+    }
+
+    ol {
+      margin-top: 6px;
+      padding-left: 34px;
+      font-size: 14px;
+      line-height: 1.65;
+
+      li + li {
+        margin-top: 4px;
+      }
+    }
+  }
+}
+
+@keyframes highlight-marker {
+  0%, 70% {
+    color: var(--highlight);
+  }
+  100% {
+    color: var(--marker-color);
+  }
+}
+
+/* デモ2 客室のご案内 */
+#room-guide {
+  .room-panel li::marker {
+    content: counter(list-item);
+    color: var(--accent);
+    text-combine-upright: all;
+  }
+
+  .room-panel {
+    display: grid;
+    justify-items: center;
+    padding: 20px 12px;
+
+    ol {
+      writing-mode: vertical-rl;
+      padding-top: 34px;
+      padding-bottom: 4px;
+      font: 22px/2.7 serif;
+    }
+
+    li {
+      padding-top: 6px;
+
+      & + li {
+        border-right: 1px solid var(--line);
+      }
+    }
+  }
+}
+
+/* デモ3 セルフチェックイン */
+#self-check-in {
+  --current: #24564e;
+  --dot: #758481;
+
+  /* 見出しと最初の手順を判定位置の近くに表示する。 */
+  scroll-margin-top: max(12px, calc(var(--reading-line) * 1vh - 200px));
+
+  .scroll-marker {
+    li::marker {
+      content: counter(list-item, decimal-leading-zero) " ";
+      font-weight: bold;
+    }
+    [data-passed]::marker {
+      color: var(--accent);
+    }
+    [aria-current="step"]::marker {
+      color: var(--current);
+      font-weight: 900;
+    }
+  }
+
+  .scroll-steps {
+    --track-offset: -58px;
+    --track-center: 30px;
+    --steps-inset: 80px;
+    position: relative;
+    padding: 0 16px 0 var(--steps-inset);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: var(--track-center);
+      left: calc(var(--steps-inset) + var(--track-offset));
+      width: 2px;
+      height: var(--track-fill, 0px);
+      background: var(--accent);
+      z-index: 1;
+      pointer-events: none;
+      transition: height var(--track-duration, 320ms) ease-out;
+    }
+
+    li {
+      position: relative;
+      padding-top: 20px;
+      padding-bottom: 40px;
+
+      &:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        top: var(--track-center);
+        left: var(--track-offset);
+        width: 2px;
+        height: 100%;
+        background: var(--line);
+      }
+      &::after {
+        content: "";
+        position: absolute;
+        box-sizing: border-box;
+        top: calc(var(--track-center) - 6px);
+        left: calc(var(--track-offset) - 5px);
+        width: 12px;
+        height: 12px;
+        border: 2px solid var(--dot);
+        border-radius: 50%;
+        background: var(--surface);
+        z-index: 1;
+      }
+      &[data-passed]::after {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      &[aria-current="step"]::after {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--line);
+      }
+    }
+
+    h3 {
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+    p {
+      max-width: 34em;
+      font-size: 14px;
+
+      & + p {
+        margin-top: 8px;
+      }
+    }
+
+    @media (width <= 420px) {
+      --track-offset: -40px;
+      --steps-inset: 58px;
+    }
+  }
+}
