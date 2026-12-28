@@ -1,0 +1,58 @@
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background: #f4f4fc;
+  color: #20233e;
+  font: 30px / 1.4 sans-serif;
+
+  @media (width <= 540px) {
+    font-size: 22px;
+  }
+
+  @media (width <= 390px) {
+    font-size: 16px;
+  }
+}
+
+ol {
+  box-sizing: border-box;
+  width: min(86%, 540px);
+  margin: 0;
+  padding: 18px 30px;
+  padding-left: 174px;
+  background: white;
+  border: 1px solid #dedff5;
+  border-radius: 18px;
+
+  > li::marker {
+    color: #303c87;
+    font-weight: bold;
+    content: "STEP " counter(list-item) " ";
+  }
+
+  > li {
+    padding: 12px 9px;
+  }
+
+  > li + li {
+    border-top: 1px solid #dedff5;
+  }
+
+  @media (width <= 540px) {
+    padding: 13px 22px 13px 128px;
+
+    > li {
+      padding: 9px 7px;
+    }
+  }
+
+  @media (width <= 390px) {
+    padding: 10px 16px 10px 93px;
+
+    > li {
+      padding: 7px 5px;
+    }
+  }
+}
