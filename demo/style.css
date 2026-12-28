@@ -22,8 +22,7 @@
     padding-right: 12px;
 
     > li {
-      padding-top: 12px;
-      padding-bottom: 12px;
+      padding: 12px 0;
 
       & + li {
         border-top: 1px solid var(--line);
