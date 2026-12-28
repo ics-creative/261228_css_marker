@@ -3,16 +3,14 @@ const steps = document.querySelector(".branch");
 const pickup = document.querySelector("#pickup").content.firstElementChild.cloneNode(true);
 const regularSteps = [...steps.children];
 const checkIn = regularSteps[0];
-const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 const movementTiming = { duration: 280, easing: "ease-out" };
 let animations = [];
 let highlightTimer;
 
 /** 送迎項目の追加・削除に合わせて、既存の項目と枠を移動させる。 */
 function updatePickupStep(highlight = false) {
-  const playMotion = highlight && motion.matches;
-  const previousHeight = playMotion ? steps.getBoundingClientRect().height : 0;
-  const previousTops = playMotion
+  const previousHeight = highlight ? steps.getBoundingClientRect().height : 0;
+  const previousTops = highlight
     ? regularSteps.map((step) => step.getBoundingClientRect().top)
     : [];
 
@@ -30,7 +28,7 @@ function updatePickupStep(highlight = false) {
     pickup.remove();
   }
 
-  if (playMotion) {
+  if (highlight) {
     const nextHeight = steps.getBoundingClientRect().height;
     const offsets = regularSteps.map((step, index) =>
       previousTops[index] - step.getBoundingClientRect().top
@@ -49,9 +47,7 @@ function updatePickupStep(highlight = false) {
       movement.onfinish = () => step.classList.remove("shifting");
       animations.push(movement);
     });
-  }
 
-  if (highlight) {
     // チェックインと最初の小項目に注目してもらう。
     checkIn.classList.add("renumbered");
     highlightTimer = setTimeout(() => checkIn.classList.remove("renumbered"), 1000);

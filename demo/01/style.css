@@ -7,19 +7,14 @@
 .branch-marker > .renumbered > ol > li:first-child::marker {
   color: #00786b;
   font-weight: 900;
+  animation: highlight-marker 900ms ease-out both;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .branch-marker > .renumbered::marker,
-  .branch-marker > .renumbered > ol > li:first-child::marker {
-    animation: highlight-marker 900ms ease-out both;
+@keyframes highlight-marker {
+  0%, 70% {
+    color: #00786b;
   }
-  @keyframes highlight-marker {
-    0%, 70% {
-      color: #00786b;
-    }
-    100% {
-      color: var(--marker-color);
-    }
+  100% {
+    color: var(--marker-color);
   }
 }
 

@@ -44,6 +44,7 @@ p {
 }
 .control {
   display: flex;
+  justify-self: start;
   align-items: center;
   gap: 8px;
   cursor: pointer;
