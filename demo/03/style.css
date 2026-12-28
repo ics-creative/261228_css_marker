@@ -82,7 +82,7 @@
     }
   }
 
-  @media (max-width: 420px) {
+  @media (width <= 420px) {
     --track-offset: -40px;
     --steps-inset: 58px;
   }
